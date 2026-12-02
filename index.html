@@ -2215,6 +2215,54 @@ max-height:70vh;
 }
 
 }
+
+.printing-marquee {
+  background-color: #161515; /* Warna latar hitam gelap macam gambar no 2 (boleh tukar ke #7a1c24 untuk merah gelap) */
+  color: #ffffff;
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0;
+  border-top: 1px solid #2a2a2a;
+  border-bottom: 1px solid #2a2a2a;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gerakTeks 22s linear infinite; /* Ubah 22s untuk laju atau perlahan */
+}
+
+/* Teks berhenti sekejap bila mouse lalu di atasnya */
+.printing-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.marquee-content .dot {
+  color: #d93848; /* Warna titik merah macam dalam contoh */
+  font-size: 20px;
+  line-height: 1;
+}
+
+@keyframes gerakTeks {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
 </style>
 
 <!-- LOCAL BUSINESS SCHEMA -->
@@ -2374,6 +2422,35 @@ YOUR<br>DESIGN<br>YOUR STYLE
 
 </div>
 </section>
+
+<!-- Marquee / Teks Berjalan Printing -->
+<div class="printing-marquee">
+  <div class="marquee-track">
+    <div class="marquee-content">
+      <span>Baju sekolah</span> <span class="dot">•</span>
+      <span>Uniform syarikat</span> <span class="dot">•</span>
+      <span>Baju kumpulan</span> <span class="dot">•</span>
+      <span>Topi bordir</span> <span class="dot">•</span>
+      <span>Sablon</span> <span class="dot">•</span>
+      <span>DTF</span> <span class="dot">•</span>
+      <span>Jersi sublimation</span> <span class="dot">•</span>
+      <span>Bordir logo</span> <span class="dot">•</span>
+      <span>Baju korporat</span> <span class="dot">•</span>
+    </div>
+    <!-- Duplikasi teks di bawah ini WAJIB ada supaya pusingan nampak bersambung tanpa putus -->
+    <div class="marquee-content" aria-hidden="true">
+      <span>Baju sekolah</span> <span class="dot">•</span>
+      <span>Uniform syarikat</span> <span class="dot">•</span>
+      <span>Baju kumpulan</span> <span class="dot">•</span>
+      <span>Topi bordir</span> <span class="dot">•</span>
+      <span>Sablon</span> <span class="dot">•</span>
+      <span>DTF</span> <span class="dot">•</span>
+      <span>Jersi sublimation</span> <span class="dot">•</span>
+      <span>Bordir logo</span> <span class="dot">•</span>
+      <span>Baju korporat</span> <span class="dot">•</span>
+    </div>
+  </div>
+</div>
 
 <!-- INTRO -->
 
